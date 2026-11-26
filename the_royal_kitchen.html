@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="The Royal Kitchen — an elegant dining experience. Explore our menu and reserve your table.">
+  <title>The Royal Kitchen | Fine Dining</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--black:#090909;--panel:#121212;--gold:#d5ad62;--cream:#f5efe4;--muted:#b9b0a2;--line:#30291f}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--cream);font-family:"DM Sans",sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.container{width:min(1120px,90%);margin:auto}
+    .topbar{border-bottom:1px solid #28231c;background:#080808}.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:700;letter-spacing:1px;color:var(--gold);line-height:1}
+    .brand small{display:block;font:10px "DM Sans",sans-serif;letter-spacing:4px;color:var(--cream);text-transform:uppercase;margin-top:7px}
+    .navlinks{display:flex;align-items:center;gap:27px;color:#e6dfd3;font-size:13px}.navlinks a:hover{color:var(--gold)}
+    .button{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:#17120b;padding:12px 20px;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.2s}
+    .button:hover{background:transparent;color:var(--gold)}.button.outline{background:transparent;color:var(--gold)}.button.outline:hover{background:var(--gold);color:#17120b}
+    .hero{min-height:620px;display:grid;align-items:center;position:relative;background:linear-gradient(90deg,rgba(5,5,5,.94) 0%,rgba(5,5,5,.76) 48%,rgba(5,5,5,.18) 100%),url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=85") center/cover}
+    .hero-content{max-width:620px;padding:90px 0}.eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:11px;font-weight:700}
+    h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.05}h1{font-size:clamp(52px,8vw,90px);margin:18px 0}h1 span{color:var(--gold);font-style:italic}
+    .hero p{max-width:480px;color:#d1c8bb;font-size:15px;margin:0 0 28px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+    .section{padding:88px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 42px}.section-head h2{font-size:clamp(38px,5vw,54px);margin:12px 0}.section-head p{color:var(--muted);font-size:14px}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.about-photo{min-height:390px;background:url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85") center/cover;position:relative}
+    .about-photo:after{content:"";position:absolute;inset:15px;border:1px solid rgba(213,173,98,.65)}.about-copy h2{font-size:52px;margin:12px 0 18px}.about-copy p{color:var(--muted);font-size:14px}
+    .menu-section{background:#0e0e0e}.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:9px 17px;cursor:pointer;font-size:12px}.filter.active,.filter:hover{background:var(--gold);border-color:var(--gold);color:#17120b}
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.dish{background:var(--panel);border:1px solid #29231b;overflow:hidden}.dish img{width:100%;height:190px;object-fit:cover;display:block}.dish-body{padding:19px}.dish-title{display:flex;justify-content:space-between;gap:10px;align-items:start}.dish h3{font-size:25px;margin:0}.price{color:var(--gold);font-weight:700;white-space:nowrap}.dish p{color:var(--muted);font-size:12px;margin:9px 0 0}
+    .special{display:grid;grid-template-columns:1.1fr .9fr;background:#17130e;border:1px solid #3b3020}.special-img{min-height:330px;background:url("https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=85") center/cover}.special-copy{padding:48px;align-self:center}.special-copy h2{font-size:48px;margin:12px 0}.special-copy p{color:var(--muted);font-size:14px}
+    .reservation{background:linear-gradient(rgba(0,0,0,.83),rgba(0,0,0,.9)),url("https://images.unsplash.com/photo-1515003197210-e0cd7184f8b6?auto=format&fit=crop&w=1800&q=85") center/cover}
+    .booking-box{max-width:760px;margin:auto;background:rgba(15,15,15,.94);border:1px solid #59452a;padding:38px}.booking-box h2{text-align:center;font-size:48px;margin:10px 0 28px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field label{display:block;color:var(--gold);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;background:#090909;border:1px solid #40372b;color:var(--cream);padding:12px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.field.full{grid-column:1/-1}.booking-box button{width:100%;margin-top:20px}.notice{font-size:12px;color:var(--muted);text-align:center;margin:14px 0 0}.form-message{text-align:center;color:var(--gold);font-size:13px;margin-top:14px;min-height:20px}
+    .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}.contact-card{padding:25px 18px;border:1px solid var(--line);background:#101010}.contact-card .symbol{font-size:25px;color:var(--gold)}.contact-card h3{font-size:24px;margin:10px 0}.contact-card p{color:var(--muted);font-size:13px;margin:0}
+    footer{border-top:1px solid #29231b;padding:28px 0;color:var(--muted);font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.gold{color:var(--gold)}
+    @media(max-width:760px){.nav{padding:17px 0;align-items:flex-start}.navlinks{gap:12px;flex-wrap:wrap;justify-content:flex-end;font-size:11px}.nav .button{display:none}.hero{min-height:570px}.about-grid,.special{grid-template-columns:1fr}.about-photo{min-height:280px}.menu-grid{grid-template-columns:1fr 1fr}.special-copy{padding:30px}.contact-grid{grid-template-columns:1fr}.section{padding:65px 0}}
+    @media(max-width:500px){.brand{font-size:25px}.navlinks{max-width:190px}.navlinks a:nth-child(2){display:none}.menu-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.booking-box{padding:24px 18px}.booking-box h2{font-size:40px}.hero-content{padding:70px 0}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home">THE ROYAL KITCHEN<small>Fine Dining • Since 2024</small></a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#about">Our Story</a><a href="#menu">Menu</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="button" href="#reservation">Book a Table</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container"><div class="hero-content">
+        <div class="eyebrow">A taste of something extraordinary</div>
+        <h1>Dining with<br><span>Royalty.</span></h1>
+        <p>Where timeless flavours meet a modern dining experience. Discover thoughtfully prepared dishes, warm hospitality and moments worth sharing.</p>
+        <div class="hero-actions"><a class="button" href="#menu">Explore Our Menu</a><a class="button outline" href="#reservation">Reserve Your Table</a></div>
+      </div></div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-photo" role="img" aria-label="Elegant restaurant dining table"></div>
+        <div class="about-copy"><div class="eyebrow">Our philosophy</div><h2>More than a meal.<br><span class="gold">An experience.</span></h2>
+          <p>At The Royal Kitchen, every plate tells a story. We bring together fresh ingredients, inspired recipes and attentive service to create a dining experience that feels special from the first welcome to the last bite.</p>
+          <p>Come as you are, celebrate the little things, and let us make your time at the table memorable.</p>
+          <a class="button outline" href="#contact">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Made with passion</div><h2>Our Signature Menu</h2><p>A few guest favourites from our kitchen. Prices and dishes are sample content for this practice website.</p></div>
+        <div class="filters" role="group" aria-label="Filter menu">
+          <button class="filter active" data-filter="all">All Dishes</button><button class="filter" data-filter="starters">Starters</button><button class="filter" data-filter="mains">Main Course</button><button class="filter" data-filter="desserts">Desserts</button>
+        </div>
+        <div class="menu-grid">
+          <article class="dish" data-category="starters"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80" alt="Fresh gourmet salad"><div class="dish-body"><div class="dish-title"><h3>Royal Garden Salad</h3><span class="price">₹249</span></div><p>Fresh greens, seasonal vegetables and house dressing.</p></div></article>
+          <article class="dish" data-category="starters"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80" alt="Freshly baked pizza"><div class="dish-body"><div class="dish-title"><h3>Classic Farm Pizza</h3><span class="price">₹349</span></div><p>Garden vegetables, mozzarella and fragrant herbs.</p></div></article>
+          <article class="dish" data-category="mains"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80" alt="Indian curry in a bowl"><div class="dish-body"><div class="dish-title"><h3>Royal Paneer Masala</h3><span class="price">₹329</span></div><p>Paneer simmered in a rich, creamy tomato gravy.</p></div></article>
+          <article class="dish" data-category="mains"><img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80" alt="Indian thali meal"><div class="dish-body"><div class="dish-title"><h3>Grand Veg Thali</h3><span class="price">₹399</span></div><p>A hearty selection of Indian favourites and sides.</p></div></article>
+          <article class="dish" data-category="mains"><img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80" alt="Vegetable rice dish"><div class="dish-body"><div class="dish-title"><h3>Garden Fried Rice</h3><span class="price">₹279</span></div><p>Wok-tossed rice with vegetables and aromatic seasoning.</p></div></article>
+          <article class="dish" data-category="desserts"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80" alt="Ice cream dessert"><div class="dish-body"><div class="dish-title"><h3>Golden Sundae</h3><span class="price">₹199</span></div><p>Vanilla ice cream, chocolate sauce and crunchy praline.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container special">
+        <div class="special-img" role="img" aria-label="Chef's special meal"></div>
+        <div class="special-copy"><div class="eyebrow">A little indulgence</div><h2>The Chef's<br><span class="gold">Special.</span></h2><p>Ask our team about today's special creation, prepared with seasonal ingredients and a touch of imagination.</p><a href="#reservation" class="button">Make It a Date</a></div>
+      </div>
+    </section>
+
+    <section class="section reservation" id="reservation">
+      <div class="container"><div class="booking-box">
+        <div class="section-head" style="margin-bottom:0"><div class="eyebrow">Your table awaits</div><h2>Reserve a Table</h2><p>Send a reservation request. This demo form shows a confirmation on this page; it does not send bookings to a restaurant.</p></div>
+        <form id="bookingForm">
+          <div class="form-grid">
+            <div class="field"><label for="name">Your name</label><input id="name" name="name" required placeholder="Full name"></div>
+            <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" required type="tel" pattern="[0-9+() -]{8,}" placeholder="+91 98765 43210"></div>
+            <div class="field"><label for="date">Date</label><input id="date" name="date" type="date" required></div>
+            <div class="field"><label for="time">Time</label><select id="time" name="time" required><option value="">Choose a time</option><option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option></select></div>
+            <div class="field"><label for="guests">Guests</label><select id="guests" name="guests"><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5 Guests</option><option>6 Guests</option><option>7+ Guests</option></select></div>
+            <div class="field"><label for="occasion">Occasion</label><select id="occasion" name="occasion"><option>Just dining</option><option>Birthday</option><option>Anniversary</option><option>Family gathering</option></select></div>
+          </div>
+          <button class="button" type="submit">Request Reservation</button>
+          <div class="form-message" id="formMessage" aria-live="polite"></div>
+          <p class="notice">Demo only · Replace the sample details before publishing for a real restaurant.</p>
+        </form>
+      </div></div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container"><div class="section-head"><div class="eyebrow">We'd love to welcome you</div><h2>Visit The Royal Kitchen</h2><p>These are example contact details. Update them with your own before going live.</p></div>
+        <div class="contact-grid">
+          <div class="contact-card"><div class="symbol">⌖</div><h3>Find Us</h3><p>Main Market, Your City<br>Punjab, India</p></div>
+          <div class="contact-card"><div class="symbol">☎</div><h3>Call Us</h3><p>+91 98765 43210<br>hello@royalkitchen.example</p></div>
+          <div class="contact-card"><div class="symbol">◷</div><h3>Opening Hours</h3><p>Monday – Sunday<br>12:00 PM – 10:30 PM</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><span>© <span id="year"></span> The Royal Kitchen. All rights reserved.</span><span>Crafted with <span class="gold">♥</span> for good food & good company.</span></div></footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const dateInput = document.getElementById("date");
+    const today = new Date();
+    dateInput.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+        button.classList.add("active");
+        const chosen = button.dataset.filter;
+        document.querySelectorAll(".dish").forEach(card => {
+          card.hidden = chosen !== "all" && card.dataset.category !== chosen;
+        });
+      });
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const name = document.getElementById("name").value.trim();
+      const date = document.getElementById("date").value;
+      const time = document.getElementById("time").value;
+      const guests = document.getElementById("guests").value;
+      document.getElementById("formMessage").textContent =
+        `Thank you, ${name}! Your demo request for ${guests} on ${date} at ${time} has been recorded on this page.`;
+      form.reset();
+      dateInput.min = new Date().toISOString().split("T")[0];
+    });
+  </script>
+</body>
+</html>
